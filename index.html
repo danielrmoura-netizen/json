@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API - Botão</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f9;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 600px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #2c3e50;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+        }
+
+        .result {
+            margin-top: 30px;
+            text-align: left;
+        }
+
+        .result div {
+            margin-bottom: 12px;
+            font-size: 18px;
+        }
+
+        #erro {
+            color: red;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        #imagem img {
+            max-width: 100%;
+            border-radius: 8px;
+            display: block;
+            margin: 0 auto 20px auto;
+        }
+
+        a {
+            color: #2980b9;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 22px;
+            }
+
+            input[type="number"], button {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>E-commerce API Discos</h1>
+
+        <input type="number" id="valor" placeholder="Digite o CPF" />
+        <button onclick="buscar()">Buscar</button>
+
+        <div id="erro"></div>
+
+        <div class="result">
+            <div id="imagem"></div>
+            <div><strong>Nome:</strong> <span id="nome"></span></div>
+            <div><strong>Sobrenome:</strong> <span id="sobrenome"></span></div>
+            <div><strong>Cidade:</strong> <span id="cidade"></span></div>
+            <div><strong>País:</strong> <span id="pais"></span></div>
+            <div><strong>Link:</strong> <span id="link"></span></div>
+        </div>
+    </div>
+
+    <script>
+        const banco = [
+            {
+                "id": 1,
+                "cpf": 11111111111,
+                "nome": "Alice",
+                "sobrenome": "Souza",
+                "cidade": "São Paulo",
+                "pais": "Brasil",
+                "link": "https://exemplo1.com",
+                "imagem": "<img src='img/alice.jpg' width='200px'>"
+            },
+            {
+                "id": 2,
+                "cpf": 22222222222,
+                "nome": "Bruno",
+                "sobrenome": "Lima",
+                "cidade": "Rio de Janeiro",
+                "pais": "Brasil",
+                "link": "https://exemplo2.com",
+                "imagem": "<img src='img/bruno.jpg' width='200px'>"
+            },
+            {
+                "id": 3,
+                "cpf": 33333333333,
+                "nome": "Carla",
+                "sobrenome": "Silva",
+                "cidade": "Belo Horizonte",
+                "pais": "Brasil",
+                "link": "https://exemplo3.com",
+                "imagem": "<img src='img/carla.jpg' width='200px'>"
+            },
+            {
+                "id": 4,
+                "cpf": 44444444444,
+                "nome": "Daniel",
+                "sobrenome": "Ferreira",
+                "cidade": "Curitiba",
+                "pais": "Brasil",
+                "link": "https://exemplo4.com",
+                "imagem": "<img src='img/daniel.jpg' width='200px'>"
+            },
+            {
+                "id": 5,
+                "cpf": 55555555555,
+                "nome": "Eduarda",
+                "sobrenome": "Costa",
+                "cidade": "Salvador",
+                "pais": "Brasil",
+                "link": "https://exemplo5.com",
+                "imagem": "<img src='img/eduarda.jpg' width='200px'>"
+            },
+            {
+                "id": 6,
+                "cpf": 66666666666,
+                "nome": "Felipe",
+                "sobrenome": "Oliveira",
+                "cidade": "Fortaleza",
+                "pais": "Brasil",
+                "link": "https://exemplo6.com",
+                "imagem": "<img src='img/felipe.jpg' width='200px'>"
+            },
+            {
+                "id": 7,
+                "cpf": 77777777777,
+                "nome": "Gisele",
+                "sobrenome": "Martins",
+                "cidade": "Recife",
+                "pais": "Brasil",
+                "link": "https://exemplo7.com",
+                "imagem": "<img src='img/gisele.jpg' width='200px'>"
+            },
+            {
+                "id": 8,
+                "cpf": 88888888888,
+                "nome": "Henrique",
+                "sobrenome": "Almeida",
+                "cidade": "Manaus",
+                "pais": "Brasil",
+                "link": "https://exemplo8.com",
+                "imagem": "<img src='img/henrique.jpg' width='200px'>"
+            },
+            {
+                "id": 9,
+                "cpf": 99999999999,
+                "nome": "Isabela",
+                "sobrenome": "Pereira",
+                "cidade": "Porto Alegre",
+                "pais": "Brasil",
+                "link": "https://exemplo9.com",
+                "imagem": "<img src='img/isabela.jpg' width='200px'>"
+            },
+            {
+                "id": 10,
+                "cpf": 10101010101,
+                "nome": "João",
+                "sobrenome": "Rodrigues",
+                "cidade": "Brasília",
+                "pais": "Brasil",
+                "link": "https://exemplo10.com",
+                "imagem": "<img src='img/joao.jpg' width='200px'>"
+            }
+        ];
+
+        function buscar() {
+            const identificador = document.getElementById('valor').value;
+            let encontrado = false;
+
+            banco.forEach(pessoa => {
+                if (identificador == pessoa.cpf) {
+                    encontrado = true;
+
+                    const linkSite = `<a href="${pessoa.link}" target="_blank">Visite o site</a>`;
+
+                    document.getElementById('imagem').innerHTML = pessoa.imagem;
+                    document.getElementById('nome').innerText = pessoa.nome;
+                    document.getElementById('sobrenome').innerText = pessoa.sobrenome;
+                    document.getElementById('cidade').innerText = pessoa.cidade;
+                    document.getElementById('pais').innerText = pessoa.pais;
+                    document.getElementById('link').innerHTML = linkSite;
+                }
+            });
+
+            if (!encontrado) {
+                document.getElementById('erro').innerText = "CPF não encontrado.";
+                document.getElementById('imagem').innerHTML = "";
+                document.getElementById('nome').innerText = "";
+                document.getElementById('sobrenome').innerText = "";
+                document.getElementById('cidade').innerText = "";
+                document.getElementById('pais').innerText = "";
+                document.getElementById('link').innerHTML = "";
+            } else {
+                document.getElementById('erro').innerText = "";
+            }
+        }
+    </script>
+</body>
+</html>
